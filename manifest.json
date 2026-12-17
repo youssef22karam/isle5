@@ -1,0 +1,11 @@
+{
+  "format": "openssl-aes-256-cbc-salt-pbkdf2-600000-base64-split",
+  "archive": "project.tar.gz",
+  "parts": 75,
+  "partPattern": "partNNN.txt",
+  "archiveBytes": 1563159,
+  "archiveSha256": "aa0cda291b35d8640fe54b3f667e683ef344f848dea6909729ff1ef0ece4aaa3",
+  "encryptedBytes": 1563184,
+  "encryptedSha256": "1ce103249a855faf55e84312d27efb574a2c08a3f6f2e5fc58f214290a04d38f",
+  "decrypt": "cat part*.txt | base64 -d > project.tar.gz.enc && openssl enc -d -aes-256-cbc -salt -pbkdf2 -iter 600000 -in project.tar.gz.enc -out project.tar.gz -pass pass:<password> && tar -xzf project.tar.gz"
+}
